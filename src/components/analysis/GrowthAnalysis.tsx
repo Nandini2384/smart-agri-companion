@@ -52,13 +52,15 @@ const GrowthAnalysis = () => {
       const { data: recoData } = await supabase.from('recommendations_library')
         .select('recommendation_data').eq('category', 'growth').eq('identifier', stage).single();
 
+      const recoDataTyped = recoData?.recommendation_data as any;
+
       const { data: analysisData } = await supabase.from('growth_analyses').insert({
         upload_id: uploadData!.id,
         user_id: user.id,
         growth_stage: stage,
         confidence: 85 + Math.random() * 10,
-        expected_next_stage_weeks: recoData?.recommendation_data?.expected_next_stage_weeks,
-        recommendations: recoData?.recommendation_data || {}
+        expected_next_stage_weeks: recoDataTyped?.expected_next_stage_weeks,
+        recommendations: recoDataTyped || {}
       }).select().single();
 
       await supabase.from('uploads').update({ status: 'completed' }).eq('id', uploadData!.id);
