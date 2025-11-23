@@ -9,7 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import PlantGrowthDashboard from "./pages/PlantGrowthDashboard";
 import DiseaseDetectionDashboard from "./pages/DiseaseDetectionDashboard";
 import SoilAnalysisDashboard from "./pages/SoilAnalysisDashboard";
-import MotorStatusDashboard from "./pages/MotorStatusDashboard";
+import YieldPredictionDashboard from "./pages/YieldPredictionDashboard";
 import History from "./pages/History";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
@@ -29,7 +29,7 @@ const App = () => (
           <Route path="/plant-growth" element={<PlantGrowthDashboard />} />
           <Route path="/disease-detection" element={<DiseaseDetectionDashboard />} />
           <Route path="/soil-analysis" element={<SoilAnalysisDashboard />} />
-          <Route path="/motor-status" element={<MotorStatusDashboard />} />
+          <Route path="/yield-prediction" element={<YieldPredictionDashboard />} />
           <Route path="/history" element={<History />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
