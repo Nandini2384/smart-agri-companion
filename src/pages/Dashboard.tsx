@@ -1,8 +1,9 @@
 import DashboardLayout from "@/components/DashboardLayout";
-import AnalysisSelector from "@/components/AnalysisSelector";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Thermometer, Droplets, Cloud, CloudRain, Sun, Wind, Gauge, Sprout } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Thermometer, Droplets, Cloud, CloudRain, Sun, Wind, Gauge, Sprout, Bug, Mountain, Power, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const Dashboard = () => {
   // Mock real-time farm data
@@ -47,45 +48,45 @@ const Dashboard = () => {
       bgColor: "bg-primary/10",
       iconColor: "text-primary",
     },
+  ];
+
+  // Module navigation cards
+  const modules = [
     {
       icon: Sprout,
-      title: "Soil Moisture",
-      value: "72%",
-      status: "Ideal",
-      statusColor: "bg-success",
-      change: "+8%",
+      title: "Plant Growth Monitoring",
+      description: "Track plant growth stages and receive fertilizer recommendations",
+      link: "/plant-growth",
+      color: "text-success",
       bgColor: "bg-success/10",
-      iconColor: "text-success",
+      gradient: "from-success/20 to-success/5",
     },
     {
-      icon: Sun,
-      title: "Light Intensity",
-      value: "850 lux",
-      status: "High",
-      statusColor: "bg-warning",
-      change: "+120 lux",
+      icon: Bug,
+      title: "Disease Detection",
+      description: "Upload leaf images to detect diseases and get treatment recommendations",
+      link: "/disease-detection",
+      color: "text-destructive",
+      bgColor: "bg-destructive/10",
+      gradient: "from-destructive/20 to-destructive/5",
+    },
+    {
+      icon: Mountain,
+      title: "Soil Type Analysis",
+      description: "Analyze soil properties and get crop and irrigation recommendations",
+      link: "/soil-analysis",
+      color: "text-warning",
       bgColor: "bg-warning/10",
-      iconColor: "text-warning",
+      gradient: "from-warning/20 to-warning/5",
     },
     {
-      icon: Wind,
-      title: "Wind Speed",
-      value: "12 km/h",
-      status: "Moderate",
-      statusColor: "bg-muted",
-      change: "+3 km/h",
-      bgColor: "bg-secondary/10",
-      iconColor: "text-secondary-foreground",
-    },
-    {
-      icon: Gauge,
-      title: "Air Pressure",
-      value: "1013 hPa",
-      status: "Normal",
-      statusColor: "bg-muted",
-      change: "+2 hPa",
-      bgColor: "bg-muted",
-      iconColor: "text-muted-foreground",
+      icon: Power,
+      title: "Motor Status",
+      description: "Monitor and control irrigation motors and pump systems",
+      link: "/motor-status",
+      color: "text-accent",
+      bgColor: "bg-accent/10",
+      gradient: "from-accent/20 to-accent/5",
     },
   ];
 
@@ -135,13 +136,35 @@ const Dashboard = () => {
           })}
         </div>
 
-        {/* AI Analysis Section */}
+        {/* Module Navigation Section */}
         <div className="pt-8 border-t">
-          <h3 className="text-2xl font-bold text-foreground mb-4">AI-Powered Analysis</h3>
+          <h3 className="text-2xl font-bold text-foreground mb-4">Analysis Modules</h3>
           <p className="text-muted-foreground mb-6">
-            Upload images for advanced disease detection, growth monitoring, and soil analysis
+            Select a module to access detailed monitoring and analysis tools
           </p>
-          <AnalysisSelector />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {modules.map((module, index) => {
+              const Icon = module.icon;
+              return (
+                <Link key={index} to={module.link}>
+                  <Card className={`border-2 hover:border-primary/50 transition-all hover:shadow-xl cursor-pointer group bg-gradient-to-br ${module.gradient}`}>
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div className={`${module.bgColor} w-14 h-14 rounded-lg flex items-center justify-center mb-4`}>
+                          <Icon className={`w-7 h-7 ${module.color}`} />
+                        </div>
+                        <Button variant="ghost" size="icon" className="group-hover:translate-x-1 transition-transform">
+                          <ArrowRight className="h-5 w-5" />
+                        </Button>
+                      </div>
+                      <CardTitle className="text-xl">{module.title}</CardTitle>
+                      <CardDescription className="text-base">{module.description}</CardDescription>
+                    </CardHeader>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </DashboardLayout>
