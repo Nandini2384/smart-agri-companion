@@ -1,6 +1,6 @@
 import DashboardLayout from "@/components/DashboardLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Thermometer, Droplets, Cloud, CloudRain, Sun, Wind, Gauge, Sprout, Bug, Mountain, Power, ArrowRight } from "lucide-react";
+import { Thermometer, Droplets, Cloud, CloudRain, Sun, Wind, Gauge, Sprout, Bug, Mountain, TrendingUp, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -80,10 +80,10 @@ const Dashboard = () => {
       gradient: "from-warning/20 to-warning/5",
     },
     {
-      icon: Power,
-      title: "Motor Status",
-      description: "Monitor and control irrigation motors and pump systems",
-      link: "/motor-status",
+      icon: TrendingUp,
+      title: "Yield Prediction",
+      description: "Predict crop yields and optimize harvest planning with AI analysis",
+      link: "/yield-prediction",
       color: "text-accent",
       bgColor: "bg-accent/10",
       gradient: "from-accent/20 to-accent/5",
