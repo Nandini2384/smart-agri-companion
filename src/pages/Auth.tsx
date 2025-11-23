@@ -39,11 +39,11 @@ const Auth = () => {
     setError(null);
 
     const formData = new FormData(e.currentTarget);
-    const email = formData.get("email") as string;
+    const username = formData.get("email") as string;
     const password = formData.get("password") as string;
     const fullName = formData.get("fullName") as string;
 
-    if (!email || !password || !fullName) {
+    if (!username || !password || !fullName) {
       setError("Please fill in all fields");
       setIsLoading(false);
       return;
@@ -54,6 +54,9 @@ const Auth = () => {
       setIsLoading(false);
       return;
     }
+
+    // Convert username to email format for backend
+    const email = username.includes('@') ? username : `${username}@agrimonitor.local`;
 
     const { data, error: signUpError } = await supabase.auth.signUp({
       email,
@@ -88,14 +91,17 @@ const Auth = () => {
     setError(null);
 
     const formData = new FormData(e.currentTarget);
-    const email = formData.get("email") as string;
+    const username = formData.get("email") as string;
     const password = formData.get("password") as string;
 
-    if (!email || !password) {
+    if (!username || !password) {
       setError("Please fill in all fields");
       setIsLoading(false);
       return;
     }
+
+    // Convert username to email format for backend
+    const email = username.includes('@') ? username : `${username}@agrimonitor.local`;
 
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email,
@@ -140,12 +146,12 @@ const Auth = () => {
                   </Alert>
                 )}
                 <div className="space-y-2">
-                  <Label htmlFor="signin-email">Email</Label>
+                  <Label htmlFor="signin-email">Username</Label>
                   <Input
                     id="signin-email"
                     name="email"
-                    type="email"
-                    placeholder="farmer@example.com"
+                    type="text"
+                    placeholder="your_username"
                     required
                   />
                 </div>
@@ -190,12 +196,12 @@ const Auth = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-email">Email</Label>
+                  <Label htmlFor="signup-email">Username</Label>
                   <Input
                     id="signup-email"
                     name="email"
-                    type="email"
-                    placeholder="farmer@example.com"
+                    type="text"
+                    placeholder="your_username"
                     required
                   />
                 </div>
