@@ -134,7 +134,7 @@ const DiseaseDetectionDashboard = () => {
                       <h4 className="font-medium text-foreground">{detection.disease}</h4>
                       <p className="text-sm text-muted-foreground">{detection.plants} plants affected • {detection.date}</p>
                     </div>
-                    <Badge className="bg-green-300 border-green-800 shadow-sm rounded-sm">{detection.severity}</Badge>
+                    <Badge className="shadow-sm bg-green-500 text-yellow-50 border border-green-600 border-solid rounded-3xl">{detection.severity}</Badge>
                   </div>)}
               </div>
             </CardContent>
