@@ -155,7 +155,7 @@ const DiseaseDetectionDashboard = () => {
                     <Badge className={rec.priorityColor}>{rec.priority}</Badge>
                     <div>
                       <h4 className="font-medium text-foreground mb-1">{rec.title}</h4>
-                      <p className="text-sm text-muted-foreground">{rec.description}</p>
+                      <p className="text-sm text-green-500">{rec.description}</p>
                     </div>
                   </div>)}
               </div>
