@@ -1,13 +1,49 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { TrendingUp, Calendar, Wheat, CloudRain, Thermometer, AlertCircle, LineChart, BarChart3 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const YieldPredictionDashboard = () => {
   const [selectedCrop, setSelectedCrop] = useState("wheat");
+  const [weatherData, setWeatherData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    fetchWeatherData();
+  }, []);
+
+  const fetchWeatherData = async () => {
+    try {
+      setLoading(true);
+      // Default location (can be made dynamic based on user's farm location)
+      const latitude = 28.6139; // New Delhi coordinates as example
+      const longitude = 77.2090;
+
+      const { data, error } = await supabase.functions.invoke('fetch-weather', {
+        body: { latitude, longitude }
+      });
+
+      if (error) throw error;
+
+      setWeatherData(data);
+      console.log('Weather data received:', data);
+    } catch (error) {
+      console.error('Error fetching weather:', error);
+      toast({
+        title: "Weather Fetch Error",
+        description: "Could not fetch real-time weather data. Using default values.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const crops = [
     {
@@ -22,9 +58,9 @@ const YieldPredictionDashboard = () => {
       currentStage: "Vegetative",
       health: "Excellent",
       factors: {
-        weather: 92,
+        weather: weatherData?.yieldFactors?.weatherScore || 92,
         soil: 88,
-        irrigation: 85,
+        irrigation: weatherData?.yieldFactors?.rainfall || 85,
         nutrients: 90,
       },
     },
@@ -40,9 +76,9 @@ const YieldPredictionDashboard = () => {
       currentStage: "Flowering",
       health: "Good",
       factors: {
-        weather: 88,
+        weather: weatherData?.yieldFactors?.weatherScore || 88,
         soil: 85,
-        irrigation: 92,
+        irrigation: weatherData?.yieldFactors?.rainfall || 92,
         nutrients: 84,
       },
     },
@@ -58,9 +94,9 @@ const YieldPredictionDashboard = () => {
       currentStage: "Seedling",
       health: "Good",
       factors: {
-        weather: 85,
+        weather: weatherData?.yieldFactors?.weatherScore || 85,
         soil: 90,
-        irrigation: 78,
+        irrigation: weatherData?.yieldFactors?.rainfall || 78,
         nutrients: 82,
       },
     },
@@ -112,16 +148,24 @@ const YieldPredictionDashboard = () => {
           <div>
             <h2 className="text-3xl font-bold text-foreground mb-2">Yield Prediction Dashboard</h2>
             <p className="text-muted-foreground">
-              AI-powered crop yield forecasting and harvest planning
+              AI-powered crop yield forecasting with real-time weather integration
             </p>
           </div>
-          <Badge variant="outline" className="px-4 py-2">
-            <span className="relative flex h-2 w-2 mr-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
-            </span>
-            Live Analysis
-          </Badge>
+          <div className="flex gap-3 items-center">
+            {weatherData && (
+              <Badge variant="secondary" className="px-4 py-2">
+                <Thermometer className="h-4 w-4 mr-2" />
+                {weatherData.current.temperature}°C
+              </Badge>
+            )}
+            <Badge variant="outline" className="px-4 py-2">
+              <span className="relative flex h-2 w-2 mr-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
+              </span>
+              {loading ? 'Loading...' : 'Live Weather'}
+            </Badge>
+          </div>
         </div>
 
         {/* Metrics Grid */}
@@ -284,37 +328,82 @@ const YieldPredictionDashboard = () => {
           </CardContent>
         </Card>
 
-        {/* Recommendations */}
-        <Card className="border-accent">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <AlertCircle className="h-5 w-5 text-accent" />
-              AI Recommendations
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex items-start gap-3 p-3 bg-success/10 rounded-lg">
-                <TrendingUp className="h-5 w-5 text-success mt-0.5" />
-                <div>
-                  <h4 className="font-medium text-foreground">Optimize Irrigation Schedule</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Increase {selectedCropData.name.toLowerCase()} irrigation by 15% in the next 2 weeks to maximize yield potential
-                  </p>
+        {/* Weather & Recommendations */}
+        <div className="grid md:grid-cols-2 gap-6">
+          <Card className="border-accent">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CloudRain className="h-5 w-5 text-accent" />
+                Real-Time Weather Data
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {loading ? (
+                <div className="text-center py-6 text-muted-foreground">Loading weather data...</div>
+              ) : weatherData ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-3 bg-accent/10 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Thermometer className="h-5 w-5 text-accent" />
+                      <div>
+                        <p className="text-sm text-muted-foreground">Temperature</p>
+                        <p className="font-semibold">{weatherData.current.temperature}°C</p>
+                      </div>
+                    </div>
+                    <span className="text-xs text-muted-foreground capitalize">{weatherData.current.description}</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 bg-primary/10 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <CloudRain className="h-5 w-5 text-primary" />
+                      <div>
+                        <p className="text-sm text-muted-foreground">Rain Forecast</p>
+                        <p className="font-semibold">{weatherData.forecast.rainProbability}% chance</p>
+                      </div>
+                    </div>
+                  </div>
+                  <Button onClick={fetchWeatherData} variant="outline" className="w-full">
+                    Refresh Weather Data
+                  </Button>
+                </div>
+              ) : (
+                <div className="text-center py-6 text-muted-foreground">Weather data unavailable</div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card className="border-success">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertCircle className="h-5 w-5 text-success" />
+                AI Recommendations
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3 p-3 bg-success/10 rounded-lg">
+                  <TrendingUp className="h-5 w-5 text-success mt-0.5" />
+                  <div>
+                    <h4 className="font-medium text-foreground">Weather-Based Irrigation</h4>
+                    <p className="text-sm text-muted-foreground">
+                      {weatherData?.forecast?.rainProbability > 60 
+                        ? `Reduce irrigation - ${weatherData.forecast.rainProbability}% rain expected` 
+                        : `Increase ${selectedCropData.name.toLowerCase()} irrigation by 15% - low rainfall forecast`}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 bg-accent/10 rounded-lg">
+                  <Calendar className="h-5 w-5 text-accent mt-0.5" />
+                  <div>
+                    <h4 className="font-medium text-foreground">Harvest Window Optimal</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Based on weather forecasts, harvest around {selectedCropData.expectedHarvest} for best quality
+                    </p>
+                  </div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3 bg-accent/10 rounded-lg">
-                <Calendar className="h-5 w-5 text-accent mt-0.5" />
-                <div>
-                  <h4 className="font-medium text-foreground">Harvest Window Optimal</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Based on weather forecasts, harvest between {selectedCropData.expectedHarvest} for best quality
-                  </p>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </DashboardLayout>
   );
