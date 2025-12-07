@@ -70,6 +70,23 @@ PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
    - Zonate (banded) lesions starting from leaf tips
    - Alternating light and dark brown bands
 
+7. LEAF SMUT (Entyloma oryzae):
+   - Small, slightly raised black or dark brown SPOTS/PUSTULES
+   - Spots are angular to rectangular, following leaf veins
+   - Dark powdery spores visible on leaf surface
+   - Spots scattered across leaf blade
+   - Often has a rough, sooty texture
+
+8. FALSE SMUT (Ustilaginoidea virens):
+   - Large greenish-yellow to orange spore balls on panicle
+   - Spore masses replace individual grains
+   - Velvety texture on affected grains
+
+9. NARROW BROWN LEAF SPOT (Cercospora janseana):
+   - Short, narrow, linear brown lesions
+   - Lesions run parallel to leaf veins
+   - Dark brown color with no distinct halo
+
 BANANA PLANT DISEASES:
 - Panama Disease/Fusarium Wilt: Yellowing leaves, brown vascular tissue
 - Black Sigatoka: Dark brown/black streaks and spots
