@@ -37,23 +37,30 @@ IMPORTANT: You must respond with ONLY valid JSON, no markdown, no code blocks, j
 
 PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
 
-1. BACTERIAL LEAF BLIGHT (Xanthomonas oryzae):
-   - Wavy, irregular yellow to white lesions starting from LEAF TIPS or MARGINS
-   - Lesions extend downward along the leaf edge in a wavy pattern
-   - Affected areas turn straw-colored/grayish white
-   - Leaves may show water-soaked appearance initially
-   - Common in wet conditions
+CRITICAL: Analyze the LOCATION and PATTERN of symptoms carefully before identifying the disease.
+
+1. BACTERIAL LEAF BLIGHT (Xanthomonas oryzae) - MOST IMPORTANT TO IDENTIFY CORRECTLY:
+   - KEY FEATURE: Lesions start from LEAF TIP or LEAF MARGIN (edge) and extend DOWNWARD
+   - Wavy, undulating yellow/cream/white MARGINS along the leaf edge
+   - Lesions appear as BANDS or STRIPES running parallel to the leaf, not as spots
+   - NO individual spots - instead continuous discoloration from margins
+   - Affected areas turn straw-colored, pale yellow, or grayish-white
+   - Water-soaked appearance at advancing edge
+   - V-shaped yellowing from leaf tip is characteristic
+   - DIFFERENT FROM: Rice Blast (diamond spots), Brown Spot (oval spots), Narrow Brown Leaf Spot (thin lines in middle of leaf)
 
 2. BROWN SPOT (Bipolaris oryzae):
    - OVAL or CIRCULAR brown spots with DISTINCT YELLOW HALO around each spot
    - Spots are LARGE (0.5-2cm in size), clearly visible individual lesions
    - Dark brown/reddish-brown center with lighter margin
    - Spots are well-defined with clear borders
+   - Spots appear ANYWHERE on leaf, not specifically from margins
    - Usually scattered but not following leaf veins specifically
 
 3. RICE BLAST (Pyricularia oryzae):
    - Diamond/spindle-shaped lesions with POINTED ENDS (eye-shaped)
-   - Gray or white center with brown borders
+   - Gray or white center with BROWN BORDERS
+   - Lesions appear IN THE MIDDLE of leaf blade, not from margins
    - Lesions can coalesce into large areas
    - May appear on nodes and neck of panicle
 
@@ -86,9 +93,11 @@ PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
    - Velvety texture on affected grains
 
 9. NARROW BROWN LEAF SPOT (Cercospora janseana):
-   - Short, narrow, linear brown lesions
-   - Lesions run parallel to leaf veins
+   - Short, narrow, LINEAR brown lesions (very thin streaks)
+   - Lesions run parallel to leaf veins IN THE MIDDLE of leaf blade
+   - Lesions are THIN LINES, not wavy margins or bands
    - Dark brown color with no distinct halo
+   - DIFFERENT FROM BLB: Lesions are in center of leaf, not from margins/tips
 
 BANANA PLANT DISEASES:
 - Panama Disease/Fusarium Wilt: Yellowing leaves, brown vascular tissue
