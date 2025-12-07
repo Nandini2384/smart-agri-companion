@@ -1,1 +1,4 @@
 project_id = "udoqlqwlcebimfazrvsk"
+
+[functions.analyze-disease]
+verify_jwt = false
