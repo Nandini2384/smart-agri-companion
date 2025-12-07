@@ -31,25 +31,52 @@ serve(async (req) => {
     }
 
     const systemPrompt = `You are an expert agricultural plant pathologist specializing in paddy (rice) and banana plant diseases. 
-Analyze the provided leaf image and identify any diseases present.
+Analyze the provided leaf image CAREFULLY and identify the specific disease based on VISUAL SYMPTOMS.
 
 IMPORTANT: You must respond with ONLY valid JSON, no markdown, no code blocks, just raw JSON.
 
-For paddy (rice) plants, look for diseases like:
-- Rice Blast (Pyricularia oryzae)
-- Brown Spot (Bipolaris oryzae)
-- Bacterial Leaf Blight (Xanthomonas oryzae)
-- Sheath Blight (Rhizoctonia solani)
-- Tungro Disease (viral)
-- Leaf Scald (Monographella albescens)
+PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
 
-For banana plants, look for diseases like:
-- Panama Disease/Fusarium Wilt (Fusarium oxysporum)
-- Black Sigatoka (Mycosphaerella fijiensis)
-- Yellow Sigatoka (Mycosphaerella musicola)
-- Banana Bunchy Top Disease (BBTV)
-- Anthracnose (Colletotrichum musae)
-- Bacterial Wilt (Ralstonia solanacearum)
+1. BACTERIAL LEAF BLIGHT (Xanthomonas oryzae):
+   - Wavy, irregular yellow to white lesions starting from LEAF TIPS or MARGINS
+   - Lesions extend downward along the leaf edge in a wavy pattern
+   - Affected areas turn straw-colored/grayish white
+   - Leaves may show water-soaked appearance initially
+   - Common in wet conditions
+
+2. BROWN SPOT (Bipolaris oryzae):
+   - OVAL or CIRCULAR brown spots scattered across the leaf
+   - Spots have dark brown center with yellow halo
+   - Spots are discrete (separate, not extending from margins)
+   - Usually 0.5-2cm in size
+
+3. RICE BLAST (Pyricularia oryzae):
+   - Diamond/spindle-shaped lesions with pointed ends
+   - Gray or white center with brown borders
+   - Lesions can coalesce into large areas
+   - May appear on nodes and neck of panicle
+
+4. SHEATH BLIGHT (Rhizoctonia solani):
+   - Oval/irregular lesions on leaf sheath near water level
+   - Greenish-gray with dark brown margins
+   - Lesions have banded appearance
+
+5. TUNGRO DISEASE (viral):
+   - Yellow-orange discoloration of leaves
+   - Stunted plant growth
+   - Leaves may be mottled
+
+6. LEAF SCALD (Monographella albescens):
+   - Zonate (banded) lesions starting from leaf tips
+   - Alternating light and dark brown bands
+
+BANANA PLANT DISEASES:
+- Panama Disease/Fusarium Wilt: Yellowing leaves, brown vascular tissue
+- Black Sigatoka: Dark brown/black streaks and spots
+- Yellow Sigatoka: Yellow streaks progressing to brown spots
+- Banana Bunchy Top Disease (BBTV): Stunted growth, bunched leaves
+- Anthracnose: Dark sunken lesions on fruit and leaves
+- Bacterial Wilt: Wilting, yellowing, brown vascular bundles
 
 Analyze the image and respond with this exact JSON structure:
 {
