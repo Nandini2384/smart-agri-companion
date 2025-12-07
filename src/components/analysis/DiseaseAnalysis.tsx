@@ -33,32 +33,34 @@ const DiseaseAnalysis = () => {
     }
   };
 
-  const simulateAnalysis = async (): Promise<any> => {
-    // Simulate AI analysis with realistic data
-    await new Promise(resolve => setTimeout(resolve, 2000));
+  const convertToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = (error) => reject(error);
+    });
+  };
 
-    const diseases = [
+  const analyzeWithAI = async (imageBase64: string): Promise<any> => {
+    const response = await fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyze-disease`,
       {
-        label: 'Early Blight',
-        confidence: 94.5,
-        severity: 'moderate',
-        identifier: 'early_blight'
-      },
-      {
-        label: 'Late Blight',
-        confidence: 89.2,
-        severity: 'severe',
-        identifier: 'late_blight'
-      },
-      {
-        label: 'Leaf Curl',
-        confidence: 92.8,
-        severity: 'mild',
-        identifier: 'leaf_curl'
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({ imageBase64 }),
       }
-    ];
+    );
 
-    return diseases[Math.floor(Math.random() * diseases.length)];
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.error || `Analysis failed with status ${response.status}`);
+    }
+
+    return response.json();
   };
 
   const handleUpload = async () => {
@@ -97,16 +99,15 @@ const DiseaseAnalysis = () => {
 
       if (uploadRecordError) throw uploadRecordError;
 
-      // Simulate AI analysis
-      const analysisResult = await simulateAnalysis();
+      // Convert image to base64 and analyze with AI
+      const imageBase64 = await convertToBase64(selectedFile);
+      const analysisResult = await analyzeWithAI(imageBase64);
 
-      // Get recommendations from database
-      const { data: recoData } = await supabase
-        .from('recommendations_library')
-        .select('recommendation_data')
-        .eq('category', 'disease')
-        .eq('identifier', analysisResult.identifier)
-        .single();
+      if (!analysisResult.disease_detected) {
+        setError('No disease detected in the image. Please ensure you upload a clear image of a paddy or banana plant leaf.');
+        await supabase.from('uploads').update({ status: 'no_disease_detected' }).eq('id', uploadData.id);
+        return;
+      }
 
       // Save analysis result
       const { data: analysisData, error: analysisError } = await supabase
@@ -114,10 +115,15 @@ const DiseaseAnalysis = () => {
         .insert({
           upload_id: uploadData.id,
           user_id: user.id,
-          disease_label: analysisResult.label,
+          disease_label: analysisResult.disease_label,
           confidence: analysisResult.confidence,
           severity: analysisResult.severity,
-          recommendations: recoData?.recommendation_data || {}
+          recommendations: {
+            plant_type: analysisResult.plant_type,
+            description: analysisResult.description,
+            pesticides: analysisResult.recommended_pesticides,
+            cultural_practices: analysisResult.cultural_practices
+          }
         })
         .select()
         .single();
