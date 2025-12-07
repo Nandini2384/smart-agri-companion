@@ -45,13 +45,14 @@ PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
    - Common in wet conditions
 
 2. BROWN SPOT (Bipolaris oryzae):
-   - OVAL or CIRCULAR brown spots scattered across the leaf
-   - Spots have dark brown center with yellow halo
-   - Spots are discrete (separate, not extending from margins)
-   - Usually 0.5-2cm in size
+   - OVAL or CIRCULAR brown spots with DISTINCT YELLOW HALO around each spot
+   - Spots are LARGE (0.5-2cm in size), clearly visible individual lesions
+   - Dark brown/reddish-brown center with lighter margin
+   - Spots are well-defined with clear borders
+   - Usually scattered but not following leaf veins specifically
 
 3. RICE BLAST (Pyricularia oryzae):
-   - Diamond/spindle-shaped lesions with pointed ends
+   - Diamond/spindle-shaped lesions with POINTED ENDS (eye-shaped)
    - Gray or white center with brown borders
    - Lesions can coalesce into large areas
    - May appear on nodes and neck of panicle
@@ -70,12 +71,14 @@ PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
    - Zonate (banded) lesions starting from leaf tips
    - Alternating light and dark brown bands
 
-7. LEAF SMUT (Entyloma oryzae):
-   - Small, slightly raised black or dark brown SPOTS/PUSTULES
-   - Spots are angular to rectangular, following leaf veins
-   - Dark powdery spores visible on leaf surface
-   - Spots scattered across leaf blade
-   - Often has a rough, sooty texture
+7. LEAF SMUT (Entyloma oryzae) - IMPORTANT TO DISTINGUISH FROM BROWN SPOT:
+   - VERY SMALL spots (1-5mm), much SMALLER than Brown Spot
+   - Spots are BLACK or VERY DARK BROWN (darker than Brown Spot)
+   - Spots appear as TINY SPECKS or FINE DOTS scattered densely
+   - NO yellow halo around spots (unlike Brown Spot which has yellow halo)
+   - Angular/rectangular shape, may align with leaf veins
+   - Surface may appear rough or sooty
+   - Very numerous tiny dark specks covering the leaf
 
 8. FALSE SMUT (Ustilaginoidea virens):
    - Large greenish-yellow to orange spore balls on panicle
