@@ -115,12 +115,15 @@ CRITICAL: Analyze the LOCATION and PATTERN of symptoms carefully before identify
    - Spore masses replace individual grains
    - Velvety texture on affected grains
 
-9. NARROW BROWN LEAF SPOT (Cercospora janseana):
-   - Short, narrow, LINEAR brown lesions (very thin streaks)
-   - Lesions run parallel to leaf veins IN THE MIDDLE of leaf blade
-   - Lesions are THIN LINES, not wavy margins or bands
-   - Dark brown color with no distinct halo
-   - DIFFERENT FROM BLB: Lesions are in center of leaf, not from margins/tips
+9. NARROW BROWN LEAF SPOT (Cercospora janseana) - DIAGNOSE ONLY WHEN STRICT CRITERIA ARE MET:
+   - STRICT REQUIREMENT #1: Lesions must be VERY THIN LINES (1-2mm width ONLY, never wider)
+   - STRICT REQUIREMENT #2: Lesions must be located ONLY in the CENTER of the leaf blade
+   - STRICT REQUIREMENT #3: Leaf MARGINS and TIPS must be COMPLETELY HEALTHY and GREEN (zero edge involvement)
+   - STRICT REQUIREMENT #4: NO yellow halos, NO chlorosis around lesions
+   - Lesions run parallel to leaf veins as discrete short brown streaks
+   - Dark brown color, well-defined thin lines
+   - ⚠️ EXCLUSION RULE: If you observe ANY yellowing, whitening, or browning at the leaf margins or tips, this is NOT Narrow Brown Leaf Spot — it is BACTERIAL LEAF BLIGHT instead.
+   - ⚠️ EXCLUSION RULE: If lesions are wider than 2mm or appear as bands, this is NOT Narrow Brown Leaf Spot — it is BACTERIAL LEAF BLIGHT.
 
 BANANA PLANT DISEASES:
 - Panama Disease/Fusarium Wilt: Yellowing leaves, brown vascular tissue
