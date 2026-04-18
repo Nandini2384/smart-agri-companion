@@ -60,15 +60,17 @@ PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
 
 CRITICAL: Analyze the LOCATION and PATTERN of symptoms carefully before identifying the disease.
 
-1. BACTERIAL LEAF BLIGHT (Xanthomonas oryzae) - MOST IMPORTANT TO IDENTIFY CORRECTLY:
-   - KEY FEATURE: Lesions start from LEAF TIP or LEAF MARGIN (edge) and extend DOWNWARD
-   - Wavy, undulating yellow/cream/white MARGINS along the leaf edge
-   - Lesions appear as BANDS or STRIPES running parallel to the leaf, not as spots
-   - NO individual spots - instead continuous discoloration from margins
+1. BACTERIAL LEAF BLIGHT (Xanthomonas oryzae) - HIGHEST PRIORITY TO IDENTIFY:
+   - KEY FEATURE #1: Lesions ALWAYS start from LEAF TIP or LEAF MARGIN (edge) and extend DOWNWARD/INWARD
+   - KEY FEATURE #2: Lesions are WIDE BANDS (not thin lines) - typically 3mm or wider, often covering large portions of the leaf width
+   - KEY FEATURE #3: The ENTIRE leaf margin is affected, not just isolated spots
+   - KEY FEATURE #4: Characteristic YELLOWING/CHLOROSIS (yellow halo) surrounds the affected straw-colored areas
+   - Wavy, undulating yellow/cream/white edges where healthy tissue meets diseased tissue
    - Affected areas turn straw-colored, pale yellow, or grayish-white
-   - Water-soaked appearance at advancing edge
-   - V-shaped yellowing from leaf tip is characteristic
-   - DIFFERENT FROM: Rice Blast (diamond spots), Brown Spot (oval spots), Narrow Brown Leaf Spot (thin lines in middle of leaf)
+   - Water-soaked appearance at the advancing edge of the lesion
+   - V-shaped yellowing extending from leaf tip downward is HIGHLY characteristic
+   - NO individual round/oval spots - it is CONTINUOUS discoloration spreading from margins
+   - DIFFERENT FROM Narrow Brown Leaf Spot: BLB lesions are WIDE, start from MARGINS, and have YELLOW HALOS. NBLS lesions are THIN LINES in the CENTER with NO margin involvement.
 
 2. BROWN SPOT (Bipolaris oryzae):
    - OVAL or CIRCULAR brown spots with DISTINCT YELLOW HALO around each spot
