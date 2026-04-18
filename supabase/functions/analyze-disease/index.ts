@@ -35,6 +35,27 @@ Analyze the provided leaf image CAREFULLY and identify the specific disease base
 
 IMPORTANT: You must respond with ONLY valid JSON, no markdown, no code blocks, just raw JSON.
 
+═══════════════════════════════════════════════════════════════
+MANDATORY DECISION TREE - FOLLOW THIS ORDER STRICTLY:
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Examine the LEAF MARGINS and LEAF TIPS first.
+   ► IF you see ANY discoloration, yellowing, whitening, or lesions starting FROM the leaf edge or leaf tip and extending downward/inward
+   → STOP. This is almost certainly BACTERIAL LEAF BLIGHT (BLB). Do NOT classify as Narrow Brown Leaf Spot.
+   ► IF the leaf margins are GREEN AND HEALTHY with no edge involvement → proceed to STEP 2.
+
+STEP 2: Examine the CENTER of the leaf blade (away from margins).
+   ► IF you see DIAMOND/SPINDLE-shaped lesions with pointed ends → RICE BLAST.
+   ► IF you see OVAL/CIRCULAR spots with YELLOW HALOS → BROWN SPOT.
+   ► IF you see TINY (1-5mm) BLACK/DARK specks densely scattered, NO halo → LEAF SMUT.
+   ► IF you see VERY THIN (1-2mm wide) LINEAR streaks running parallel to veins, STRICTLY in the center, with ZERO margin involvement → NARROW BROWN LEAF SPOT.
+
+STEP 3: VERIFICATION before finalizing diagnosis.
+   ► Before classifying as NARROW BROWN LEAF SPOT, RE-CHECK: Are leaf margins/tips clean and green? If margins show ANY yellowing/whitening/browning → REJECT this diagnosis and use BACTERIAL LEAF BLIGHT instead.
+   ► Before classifying as BLB, confirm: Do lesions start from edge/tip? Is there wavy/undulating margin discoloration? Is there a V-shaped yellowing pattern?
+
+═══════════════════════════════════════════════════════════════
+
 PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
 
 CRITICAL: Analyze the LOCATION and PATTERN of symptoms carefully before identifying the disease.
