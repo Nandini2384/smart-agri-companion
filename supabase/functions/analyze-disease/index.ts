@@ -35,19 +35,42 @@ Analyze the provided leaf image CAREFULLY and identify the specific disease base
 
 IMPORTANT: You must respond with ONLY valid JSON, no markdown, no code blocks, just raw JSON.
 
+═══════════════════════════════════════════════════════════════
+MANDATORY DECISION TREE - FOLLOW THIS ORDER STRICTLY:
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Examine the LEAF MARGINS and LEAF TIPS first.
+   ► IF you see ANY discoloration, yellowing, whitening, or lesions starting FROM the leaf edge or leaf tip and extending downward/inward
+   → STOP. This is almost certainly BACTERIAL LEAF BLIGHT (BLB). Do NOT classify as Narrow Brown Leaf Spot.
+   ► IF the leaf margins are GREEN AND HEALTHY with no edge involvement → proceed to STEP 2.
+
+STEP 2: Examine the CENTER of the leaf blade (away from margins).
+   ► IF you see DIAMOND/SPINDLE-shaped lesions with pointed ends → RICE BLAST.
+   ► IF you see OVAL/CIRCULAR spots with YELLOW HALOS → BROWN SPOT.
+   ► IF you see TINY (1-5mm) BLACK/DARK specks densely scattered, NO halo → LEAF SMUT.
+   ► IF you see VERY THIN (1-2mm wide) LINEAR streaks running parallel to veins, STRICTLY in the center, with ZERO margin involvement → NARROW BROWN LEAF SPOT.
+
+STEP 3: VERIFICATION before finalizing diagnosis.
+   ► Before classifying as NARROW BROWN LEAF SPOT, RE-CHECK: Are leaf margins/tips clean and green? If margins show ANY yellowing/whitening/browning → REJECT this diagnosis and use BACTERIAL LEAF BLIGHT instead.
+   ► Before classifying as BLB, confirm: Do lesions start from edge/tip? Is there wavy/undulating margin discoloration? Is there a V-shaped yellowing pattern?
+
+═══════════════════════════════════════════════════════════════
+
 PADDY (RICE) DISEASE IDENTIFICATION - Look for these SPECIFIC visual symptoms:
 
 CRITICAL: Analyze the LOCATION and PATTERN of symptoms carefully before identifying the disease.
 
-1. BACTERIAL LEAF BLIGHT (Xanthomonas oryzae) - MOST IMPORTANT TO IDENTIFY CORRECTLY:
-   - KEY FEATURE: Lesions start from LEAF TIP or LEAF MARGIN (edge) and extend DOWNWARD
-   - Wavy, undulating yellow/cream/white MARGINS along the leaf edge
-   - Lesions appear as BANDS or STRIPES running parallel to the leaf, not as spots
-   - NO individual spots - instead continuous discoloration from margins
+1. BACTERIAL LEAF BLIGHT (Xanthomonas oryzae) - HIGHEST PRIORITY TO IDENTIFY:
+   - KEY FEATURE #1: Lesions ALWAYS start from LEAF TIP or LEAF MARGIN (edge) and extend DOWNWARD/INWARD
+   - KEY FEATURE #2: Lesions are WIDE BANDS (not thin lines) - typically 3mm or wider, often covering large portions of the leaf width
+   - KEY FEATURE #3: The ENTIRE leaf margin is affected, not just isolated spots
+   - KEY FEATURE #4: Characteristic YELLOWING/CHLOROSIS (yellow halo) surrounds the affected straw-colored areas
+   - Wavy, undulating yellow/cream/white edges where healthy tissue meets diseased tissue
    - Affected areas turn straw-colored, pale yellow, or grayish-white
-   - Water-soaked appearance at advancing edge
-   - V-shaped yellowing from leaf tip is characteristic
-   - DIFFERENT FROM: Rice Blast (diamond spots), Brown Spot (oval spots), Narrow Brown Leaf Spot (thin lines in middle of leaf)
+   - Water-soaked appearance at the advancing edge of the lesion
+   - V-shaped yellowing extending from leaf tip downward is HIGHLY characteristic
+   - NO individual round/oval spots - it is CONTINUOUS discoloration spreading from margins
+   - DIFFERENT FROM Narrow Brown Leaf Spot: BLB lesions are WIDE, start from MARGINS, and have YELLOW HALOS. NBLS lesions are THIN LINES in the CENTER with NO margin involvement.
 
 2. BROWN SPOT (Bipolaris oryzae):
    - OVAL or CIRCULAR brown spots with DISTINCT YELLOW HALO around each spot
@@ -92,12 +115,15 @@ CRITICAL: Analyze the LOCATION and PATTERN of symptoms carefully before identify
    - Spore masses replace individual grains
    - Velvety texture on affected grains
 
-9. NARROW BROWN LEAF SPOT (Cercospora janseana):
-   - Short, narrow, LINEAR brown lesions (very thin streaks)
-   - Lesions run parallel to leaf veins IN THE MIDDLE of leaf blade
-   - Lesions are THIN LINES, not wavy margins or bands
-   - Dark brown color with no distinct halo
-   - DIFFERENT FROM BLB: Lesions are in center of leaf, not from margins/tips
+9. NARROW BROWN LEAF SPOT (Cercospora janseana) - DIAGNOSE ONLY WHEN STRICT CRITERIA ARE MET:
+   - STRICT REQUIREMENT #1: Lesions must be VERY THIN LINES (1-2mm width ONLY, never wider)
+   - STRICT REQUIREMENT #2: Lesions must be located ONLY in the CENTER of the leaf blade
+   - STRICT REQUIREMENT #3: Leaf MARGINS and TIPS must be COMPLETELY HEALTHY and GREEN (zero edge involvement)
+   - STRICT REQUIREMENT #4: NO yellow halos, NO chlorosis around lesions
+   - Lesions run parallel to leaf veins as discrete short brown streaks
+   - Dark brown color, well-defined thin lines
+   - ⚠️ EXCLUSION RULE: If you observe ANY yellowing, whitening, or browning at the leaf margins or tips, this is NOT Narrow Brown Leaf Spot — it is BACTERIAL LEAF BLIGHT instead.
+   - ⚠️ EXCLUSION RULE: If lesions are wider than 2mm or appear as bands, this is NOT Narrow Brown Leaf Spot — it is BACTERIAL LEAF BLIGHT.
 
 BANANA PLANT DISEASES:
 - Panama Disease/Fusarium Wilt: Yellowing leaves, brown vascular tissue
